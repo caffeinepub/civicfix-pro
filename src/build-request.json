@@ -1,0 +1,22 @@
+{
+  "kind": "build_request",
+  "title": "Build CivicFix Lite civic issue reporting app",
+  "priority": "normal",
+  "requirements": [],
+  "constraints": [
+    "All user-facing text must be in English.",
+    "Respect the single-actor Motoko backend architecture: keep all Motoko logic in backend/main.mo; create backend/migration.mo only if an upgrade requires state migration.",
+    "Do not edit files in frontend immutable paths: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui (compose instead).",
+    "Unauthenticated (anonymous) users must be able to browse Recent Issues and Map, but must sign in to submit an issue or view My Reports.",
+    "Do not use GPS auto-detection for location; use a manual location picker (latitude/longitude)."
+  ],
+  "nonGoals": [
+    "Re-implementing or extending the existing Student Stress Analyzer or Wellness Reminders flows beyond what is needed to pivot the UI to CivicFix Lite.",
+    "Adding push notifications, emails, SMS, or WebSocket-based real-time updates for issue changes.",
+    "Integrating third-party authentication providers other than Internet Identity."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

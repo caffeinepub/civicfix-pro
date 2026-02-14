@@ -1,0 +1,116 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-14T13:41:36.450Z",
+  "summary": "Diff pivots the frontend UI toward a CivicFix-style app with Recent Issues, Map, Submit Issue, and My Reports views and Internet Identity gating for submit/my-reports. However, civic-issue backend/query functionality is not implemented (frontend hooks are placeholders), and anonymous browsing may be blocked depending on whether an actor is available without authentication. Several unrelated wellness/stress-reminder features and UI elements were added/modified without being requested in the BuildRequest (which had no explicit feature requirements beyond constraints/non-goals).",
+  "missing_requirements": [
+    {
+      "requirement": "Unauthenticated (anonymous) users must be able to browse Recent Issues and Map.",
+      "reason": "Both RecentIssuesView/MapView rely on useGetAllIssues(), which is only enabled when an actor exists. If the actor is not created/available for anonymous users (common when actor depends on Internet Identity), these views may not fetch data and could fail the 'anonymous browsing' constraint.",
+      "evidence": [
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/components/RecentIssuesView.tsx",
+        "frontend/src/components/MapView.tsx"
+      ]
+    },
+    {
+      "requirement": "Civic issue reporting app should have working backend support for listing/submitting issues (implied by app title/scope), or at least frontend queries wired to backend methods.",
+      "reason": "Frontend civic issue hooks are explicitly marked as placeholder and return empty arrays / throw 'Backend not implemented'; backend/main.mo shown contains stress/reminder/profile logic and no visible civic issue methods in the provided truncation.",
+      "evidence": [
+        "frontend/src/hooks/useQueries.ts",
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Profile setup dialog that forces new authenticated users to enter a name (user profile creation flow).",
+      "reason": "Not requested in BuildRequest; BuildRequest contained no requirements and did not mention profiles.",
+      "evidence": [
+        "frontend/src/components/ProfileSetupDialog.tsx",
+        "frontend/src/App.tsx",
+        "backend/main.mo",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "description": "Theme toggle / dark mode support added to the app header via next-themes.",
+      "reason": "Not requested in BuildRequest.",
+      "evidence": [
+        "frontend/src/components/Header.tsx",
+        "frontend/src/App.tsx",
+        "frontend/src/index.css"
+      ]
+    },
+    {
+      "description": "Caffeine.ai promotional footer link and branding in the app footer.",
+      "reason": "Not requested in BuildRequest.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "description": "Continued/expanded Student Stress Analyzer / Wellness Reminders related components and hooks (reminders, stress flows) despite non-goal to not re-implement/extend those flows beyond what is needed to pivot UI.",
+      "reason": "BuildRequest explicitly lists as a non-goal extending those flows; diff shows multiple modified wellness/stress components and added reminder-related hooks/libs.",
+      "evidence": [
+        "frontend/src/components/InAppReminderPrompt.tsx",
+        "frontend/src/components/ReminderConfigCard.tsx",
+        "frontend/src/components/StressCheckInFlow.tsx",
+        "frontend/src/components/StressResultsView.tsx",
+        "frontend/src/components/WellnessProgressView.tsx",
+        "frontend/src/components/WellnessRemindersView.tsx",
+        "frontend/src/hooks/useReminderHistory.ts",
+        "frontend/src/hooks/useReminderPersistence.ts",
+        "frontend/src/hooks/useReminderScheduler.ts",
+        "frontend/src/hooks/useStressAnalysis.ts",
+        "frontend/src/hooks/useWellnessRemindersStore.ts",
+        "frontend/src/lib/reminders/storageKeys.ts",
+        "frontend/src/lib/reminders/types.ts",
+        "frontend/src/lib/reminders/validation.ts",
+        "frontend/src/lib/stressMapping.ts",
+        "frontend/src/lib/stressQuestions.ts",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Authorization/role-based access control enforcement for user profile methods (requires #user permission / admin checks).",
+      "reason": "Not requested in BuildRequest; could be acceptable, but it is additional behavior beyond stated constraints and may interfere with UX if roles are not provisioned.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/App.tsx",
+    "frontend/src/components/Header.tsx",
+    "frontend/src/components/InAppReminderPrompt.tsx",
+    "frontend/src/components/MapView.tsx",
+    "frontend/src/components/MyReportsView.tsx",
+    "frontend/src/components/ProfileSetupDialog.tsx",
+    "frontend/src/components/RecentIssuesView.tsx",
+    "frontend/src/components/ReminderConfigCard.tsx",
+    "frontend/src/components/StressCheckInFlow.tsx",
+    "frontend/src/components/StressResultsView.tsx",
+    "frontend/src/components/SubmitIssueView.tsx",
+    "frontend/src/components/WellnessProgressView.tsx",
+    "frontend/src/components/WellnessRemindersView.tsx",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useReminderHistory.ts",
+    "frontend/src/hooks/useReminderPersistence.ts",
+    "frontend/src/hooks/useReminderScheduler.ts",
+    "frontend/src/hooks/useStressAnalysis.ts",
+    "frontend/src/hooks/useWellnessRemindersStore.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/reminders/storageKeys.ts",
+    "frontend/src/lib/reminders/types.ts",
+    "frontend/src/lib/reminders/validation.ts",
+    "frontend/src/lib/stressMapping.ts",
+    "frontend/src/lib/stressQuestions.ts",
+    "frontend/src/lib/uiCopy.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

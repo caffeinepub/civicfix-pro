@@ -1,0 +1,52 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-14T13:41:36.452Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 0,
+    "implemented": 0,
+    "items": []
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/App.tsx",
+    "frontend/src/components/Header.tsx",
+    "frontend/src/components/InAppReminderPrompt.tsx",
+    "frontend/src/components/MapView.tsx",
+    "frontend/src/components/MyReportsView.tsx",
+    "frontend/src/components/ProfileSetupDialog.tsx",
+    "frontend/src/components/RecentIssuesView.tsx",
+    "frontend/src/components/ReminderConfigCard.tsx",
+    "frontend/src/components/StressCheckInFlow.tsx",
+    "frontend/src/components/StressResultsView.tsx",
+    "frontend/src/components/SubmitIssueView.tsx",
+    "frontend/src/components/WellnessProgressView.tsx",
+    "frontend/src/components/WellnessRemindersView.tsx",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useReminderHistory.ts",
+    "frontend/src/hooks/useReminderPersistence.ts",
+    "frontend/src/hooks/useReminderScheduler.ts",
+    "frontend/src/hooks/useStressAnalysis.ts",
+    "frontend/src/hooks/useWellnessRemindersStore.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/reminders/storageKeys.ts",
+    "frontend/src/lib/reminders/types.ts",
+    "frontend/src/lib/reminders/validation.ts",
+    "frontend/src/lib/stressMapping.ts",
+    "frontend/src/lib/stressQuestions.ts",
+    "frontend/src/lib/uiCopy.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

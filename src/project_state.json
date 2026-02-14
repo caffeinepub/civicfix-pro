@@ -1,0 +1,256 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 9,
+  "summary": "Pivot project from the Student Stress Analyzer AI to an Internet Computer–compatible simplified civic reporting tool (CivicFix Pro lite) with Internet Identity auth, Motoko backend storage, and a React+TypeScript web UI including issue submission, admin review, and basic status workflow.",
+  "architectural_notes": [
+    "Maintain a supportive, non-judgmental tone; never criticize, scare, or shame the student.",
+    "Keep responses short, clear, and age-appropriate for school students.",
+    "Include a gentle escalation/safety prompt to talk to a trusted adult when stress appears very high.",
+    "Target Internet Computer constraints: Motoko backend + React/TypeScript frontend; use Internet Identity for auth.",
+    "Avoid unsupported features for this build: email/phone/OAuth auth, GPS auto-detection, SMS, push notifications, external databases, REST/GraphQL services, complex AI pipelines."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-student-facing-stress-check-in-flow-that-starts-with-a-greeting-and-asks-exactly-5-simple-questions-covering-mood-sleep-workload-exams-and-feelings-the-ui-must-be-easy-for-school-students-to-understand-with-short-prompts-and-simple-answer-options",
+      "title": "Create a student-facing stress check-in flow that starts with a greeting and asks exactly 5 simple questions covering: mood, sleep, workload, exams, and feelings. The UI must be easy for school students to understand, with short prompts and simple answer options.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-after-the-student-completes-the-5-questions-call-the-backend-analysis-and-display-the-results-screen-showing-stress-level-low-moderate-high-a-short-encouraging-explanation-and-a-concise-list-of-healthy-safe-practical-stress-reduction-tips-study-planning-breaks-breathing-exercises-time-management-talking-to-someone",
+      "title": "After the student completes the 5 questions, call the backend analysis and display the results screen showing: stress level (Low/Moderate/High), a short encouraging explanation, and a concise list of healthy, safe, practical stress-reduction tips (study planning, breaks, breathing exercises, time management, talking to someone).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-gentle-escalation-guidance-when-the-estimated-stress-level-is-high-show-an-additional-supportive-message-encouraging-the-student-to-talk-to-a-trusted-adult-teacher-school-counselor-or-guardian",
+      "title": "Add gentle escalation guidance: when the estimated stress level is High, show an additional supportive message encouraging the student to talk to a trusted adult, teacher, school counselor, or guardian.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-app-s-overall-tone-is-consistently-supportive-and-positive-it-must-never-judge-criticize-or-scare-the-student-across-all-screens-and-messages",
+      "title": "Ensure the app’s overall tone is consistently supportive and positive: it must never judge, criticize, or scare the student across all screens and messages.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-coherent-calming-visual-theme-across-the-ui-colors-typography-spacing-components-appropriate-for-a-student-wellbeing-check-in-do-not-use-a-blue-and-purple-scheme",
+      "title": "Apply a coherent, calming visual theme across the UI (colors, typography, spacing, components) appropriate for a student wellbeing check-in. Do not use a blue-and-purple scheme.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-include-static-calming-visuals-as-local-frontend-assets-and-render-them-in-the-ui-e-g-on-the-landing-check-in-screen-and-or-results-screen-without-routing-images-through-the-backend",
+      "title": "Generate and include static calming visuals as local frontend assets, and render them in the UI (e.g., on the landing/check-in screen and/or results screen) without routing images through the backend.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-in-app-wellness-reminders-section-that-lets-a-student-set-up-hydration-water-reminders-and-exercise-movement-reminders-with-clear-student-friendly-wording-in-english-and-the-same-supportive-non-judgmental-tone-as-the-stress-check-in",
+      "title": "Add an in-app “Wellness Reminders” section that lets a student set up hydration (water) reminders and exercise/movement reminders, with clear student-friendly wording in English and the same supportive, non-judgmental tone as the stress check-in.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-advanced-reminder-configuration-for-each-reminder-type-enable-disable-start-time-end-time-frequency-every-n-minutes-hours-and-a-quiet-snooze-option-when-a-reminder-fires",
+      "title": "Implement advanced reminder configuration for each reminder type: enable/disable, start time, end time, frequency (every N minutes/hours), and a quiet/snooze option when a reminder fires.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-lightweight-in-app-reminder-delivery-that-works-without-push-notifications-while-the-app-is-open-scheduled-reminders-should-display-a-non-scary-ui-toast-banner-modal-with-done-and-snooze-actions",
+      "title": "Add lightweight in-app reminder delivery that works without push notifications: while the app is open, scheduled reminders should display a non-scary UI (toast/banner/modal) with “Done” and “Snooze” actions.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-track-completion-history-for-hydration-and-exercise-reminders-and-show-an-advanced-progress-view-with-simple-daily-weekly-stats-e-g-completed-today-completed-this-week-current-streak",
+      "title": "Track completion history for hydration and exercise reminders and show an “advanced” progress view with simple daily/weekly stats (e.g., completed today, completed this week, current streak).",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-persist-reminder-settings-and-completion-history-per-signed-in-user-internet-identity-so-the-reminders-remain-consistent-across-sessions-when-not-signed-in-store-them-locally-and-prompt-gently-to-sign-in-for-syncing",
+      "title": "Persist reminder settings and completion history per signed-in user (Internet Identity) so the reminders remain consistent across sessions; when not signed in, store them locally and prompt gently to sign in for syncing.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-current-student-stress-analyzer-wellness-reminders-navigation-and-screens-with-a-simplified-civicfix-lite-civic-issue-reporting-web-ui-including-top-level-navigation-for-1-report-issue-2-recent-issues-3-my-reports-4-map-and-5-admin-visible-only-to-admins-all-user-facing-text-must-be-in-english",
+      "title": "Replace the current Student Stress Analyzer / Wellness Reminders navigation and screens with a simplified CivicFix Lite civic issue reporting web UI, including top-level navigation for: (1) Report Issue, (2) Recent Issues, (3) My Reports, (4) Map, and (5) Admin (visible only to admins). All user-facing text must be in English.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-use-existing-internet-identity-authentication-and-existing-access-control-initialization-pattern-to-support-two-roles-citizen-any-signed-in-user-and-admin-principals-granted-admin-ensure-unauthenticated-anonymous-users-can-browse-recent-issues-and-map-but-must-sign-in-to-submit-an-issue-or-view-my-reports",
+      "title": "Use existing Internet Identity authentication and existing access control initialization pattern to support two roles: citizen (any signed-in user) and admin (principals granted admin). Ensure unauthenticated (anonymous) users can browse Recent Issues and Map, but must sign in to submit an issue or view My Reports.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-citizen-report-issue-form-page-that-collects-title-required-description-required-category-required-from-a-small-fixed-list-optional-photo-upload-and-a-manual-location-picker-no-gps-auto-detection-to-set-latitude-longitude-for-the-issue-before-submission",
+      "title": "Create a citizen “Report Issue” form page that collects: title (required), description (required), category (required from a small fixed list), optional photo upload, and a manual location picker (no GPS auto-detection) to set latitude/longitude for the issue before submission.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-recent-issues-feed-view-that-displays-a-compact-list-of-issues-with-status-category-title-created-time-and-approximate-location-label-e-g-coordinates-and-supports-opening-an-issue-detail-view",
+      "title": "Add a “Recent Issues” feed view that displays a compact list of issues with status, category, title, created time, and approximate location label (e.g., coordinates), and supports opening an issue detail view.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-my-reports-view-for-signed-in-users-that-lists-only-the-caller-s-submitted-issues-and-allows-opening-details-for-each-report",
+      "title": "Add a “My Reports” view for signed-in users that lists only the caller’s submitted issues and allows opening details for each report.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-admin-review-view-where-admins-can-view-all-issues-filter-by-status-and-category-open-issue-details-and-update-the-issue-workflow-status-to-any-of-the-allowed-states-submitted-verified-assigned-in-progress-resolved-closed",
+      "title": "Add an Admin Review view where admins can view all issues, filter by status and category, open issue details, and update the issue workflow status to any of the allowed states (Submitted, Verified, Assigned, In Progress, Resolved, Closed).",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-basic-frontend-only-map-view-that-displays-pinned-issue-locations-from-stored-issue-coordinates-as-markers-and-allows-selecting-a-marker-to-open-the-issue-detail-view-do-not-use-gps-auto-detection",
+      "title": "Implement a basic frontend-only Map view that displays pinned issue locations from stored issue coordinates as markers, and allows selecting a marker to open the issue detail view. Do not use GPS auto-detection.",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-cohesive-modern-government-grade-visual-theme-across-the-new-civicfix-lite-ui-minimalist-professional-accessible-mobile-friendly-high-readability-and-update-remove-student-wellbeing-specific-visuals-copy-so-the-app-consistently-reads-as-a-civic-issue-reporting-tool",
+      "title": "Apply a cohesive “modern government-grade” visual theme across the new CivicFix Lite UI (minimalist, professional, accessible, mobile-friendly, high readability) and update/remove student-wellbeing-specific visuals/copy so the app consistently reads as a civic issue reporting tool.",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Initial student check-in: greet the student and ask 5 simple questions about mood, sleep, workload, exams, and feelings",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Analyze responses to estimate stress level as Low, Moderate, or High and explain the result in a friendly, encouraging tone",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Provide healthy, safe, practical stress-reduction tips (study planning, breaks, breathing, time management, talking to someone) with short, clear wording for school students",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "If stress seems very high, gently encourage reaching out to a trusted adult/teacher/counselor; avoid judgmental/scary language",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Implement a deterministic stress analysis that converts the 5 responses into an estimated stress level: Low, Moderate, or High. Return an explanation of the result in a friendly, encouraging tone.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Add a water (hydration) reminder feature for students",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Add an exercise/movement reminder feature for students",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Create a simplified CivicFix Pro (IC-compatible) civic issue reporting web app with Internet Identity sign-in",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Citizen issue submission form: title, description, category, optional photo upload; store issues in Motoko backend",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Issue listing views: recent issues feed + per-user report history",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Admin view to review all issues and update workflow status (Submitted → Verified → Assigned → In Progress → Resolved → Closed)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Basic frontend-only map view showing pinned issue locations (no GPS auto-detection)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Implement backend data model and canister methods for civic issues stored in Motoko, supporting: create issue (title, description, category, optional photo, manual location coordinates), list recent issues, list caller’s issues, get issue by id, and update issue status by admin following the workflow: Submitted → Verified → Assigned → In Progress → Resolved → Closed.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "CivicFix Pro",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
